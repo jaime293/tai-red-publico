@@ -1,0 +1,8 @@
+# Nunca subir claves privadas ni secretos
+*.pem
+*.key
+*_key.priv
+rsa_key.priv
+id_rsa
+*.p12
+*.pfx

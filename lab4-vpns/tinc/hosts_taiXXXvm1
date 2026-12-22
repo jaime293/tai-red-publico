@@ -1,0 +1,8 @@
+# /etc/tinc/redtai/hosts/taiXXXvm1
+# La clave publica RSA se genera en la propia maquina con:  tincd -n redtai -K4096
+# (se sube al formulario TINC del panel). Aqui solo la Subnet; la clave es privada.
+Subnet = 172.16.1.102/32
+
+-----BEGIN RSA PUBLIC KEY-----
+... (clave generada por tincd en la maquina, no incluida) ...
+-----END RSA PUBLIC KEY-----

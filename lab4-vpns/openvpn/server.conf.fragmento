@@ -1,0 +1,10 @@
+# GW: /etc/openvpn/server.conf  (copiado de la plantilla de ejemplo y editado en T10.5)
+# cp /usr/share/doc/openvpn/examples/sample-config-files/server.conf /etc/openvpn/
+# Lineas modificadas (nombres de fichero en minuscula, como la Autoridad de TAI los da):
+ca autoridad.crt
+cert servidor.crt
+key servidor.pem                 # This file should be kept secret
+dh dh2048.pem
+topology subnet
+# tls-auth ta.key 0              # queda comentada (se usaria en el opcional 4b)
+# proto udp / port 1194 / dev tun : valores por defecto de la plantilla

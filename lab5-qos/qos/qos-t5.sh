@@ -1,0 +1,21 @@
+#!/bin/bash
+set -x
+tc qdisc del dev eth0 root
+tc qdisc add dev eth0 root handle 2:0 tbf rate 300Kbit latency 50ms burst 1540
+tc qdisc add dev eth0 parent 2:0 handle 20: prio
+
+nft -f - << FIN
+
+table ip qos
+delete table qos
+
+table ip qos {
+    chain postrouting {
+        type filter hook postrouting priority 0; policy accept;
+        tcp sport 22 meta priority set 20:1 counter return
+        tcp sport 80 meta priority set 20:2 counter return
+        meta priority set 20:3 counter return
+    }
+}
+
+FIN

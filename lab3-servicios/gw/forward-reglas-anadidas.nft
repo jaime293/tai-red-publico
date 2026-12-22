@@ -1,0 +1,30 @@
+# Reglas anadidas dentro de la cadena 'forward' (tabla inet filter, de /etc/nftables.conf,
+# que viene del Laboratorio 2 con policy drop). Dejan pasar lo publicado en el DNAT.
+
+# HTTP / HTTPS a VM1
+meta iif eth0 ip daddr 10.10.7.101 tcp dport 80 counter accept;
+meta iif eth1 ip saddr 10.10.7.101 tcp sport 80 counter accept;
+meta iif eth0 ip daddr 10.10.7.101 tcp dport 443 counter accept;
+meta iif eth1 ip saddr 10.10.7.101 tcp sport 443 counter accept;
+
+# FTP (control + rango pasivo) a VM1
+meta iif eth0 ip daddr 10.10.7.101 tcp dport 21 counter accept;
+meta iif eth1 ip saddr 10.10.7.101 tcp sport 21 counter accept;
+meta iif eth0 ip daddr 10.10.7.101 tcp dport 2048-2303 counter accept;
+meta iif eth1 ip saddr 10.10.7.101 tcp sport 2048-2303 counter accept;
+# Salida de FTP desde las maquinas internas (no habia regla generica como en 80/443)
+meta iif eth1 ip saddr 10.10.7.0/24 tcp dport 21 counter accept;
+meta iif eth1 ip saddr 10.10.7.0/24 tcp dport 2048-2303 counter accept;
+
+# Samba (solo 445) a VM2
+meta iif eth0 ip daddr 10.10.7.102 tcp dport 445 counter accept;
+meta iif eth1 ip saddr 10.10.7.102 tcp sport 445 counter accept;
+
+# DNS maestro publico (VM2)
+meta iif eth0 ip daddr 10.10.7.102 udp dport 53 counter accept; # T15
+meta iif eth1 ip saddr 10.10.7.102 udp sport 53 counter accept; # T15
+
+# T11.4: DNS externo restringido SOLO a VM2 y SOLO contra 10.10.0.5
+# (se comentaron las 2 reglas genericas de DNS del Lab 2 y se anadieron estas)
+meta iif eth1 ip saddr 10.10.7.102 ip daddr 10.10.0.5 udp dport 53 counter accept;
+meta iif eth0 ip saddr 10.10.0.5 ip daddr 10.10.7.102 udp sport 53 counter accept;

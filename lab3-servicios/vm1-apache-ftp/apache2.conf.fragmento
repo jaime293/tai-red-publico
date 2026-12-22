@@ -1,0 +1,2 @@
+# /etc/apache2/apache2.conf  (línea añadida al final en T3.4 para quitar el aviso de ServerName)
+ServerName vm1

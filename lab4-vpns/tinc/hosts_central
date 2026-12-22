@@ -1,0 +1,3 @@
+# /etc/tinc/redtai/hosts/central  (nodo central de la red TINC)
+Address = 10.10.0.5
+Subnet = 172.16.0.0/22

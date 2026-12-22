@@ -1,0 +1,26 @@
+# /etc/samba/smb.conf  (secciones de comparticion configuradas en el Lab 3)
+
+[homes]
+   browseable = yes
+   read only = no
+
+[public]
+   path = /srv/public
+   browseable = yes
+   guest ok = yes
+   read only = no
+
+# --- Opcionales ---
+[archivo]
+   path = /srv/archivo
+   browseable = yes
+   guest ok = yes
+   read only = yes
+   write list = taiwindows
+
+[interna]
+   path = /srv/interna
+   browseable = yes
+   guest ok = no
+   read only = yes
+   write list = tai

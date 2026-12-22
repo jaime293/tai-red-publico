@@ -1,0 +1,4 @@
+# /etc/apache2/sites-available/default-ssl.conf  (líneas modificadas en T3.2)
+# Activado con: a2enmod ssl ; a2ensite default-ssl
+SSLCertificateFile      /etc/apache2/vm1.crt
+SSLCertificateKeyFile   /etc/apache2/vm1.pem

@@ -1,0 +1,15 @@
+# /etc/nftables/servicios.nft
+# Incluido desde /etc/nftables.conf con:  include "/etc/nftables/servicios.nft"
+# Redireccion (DNAT) de los servicios publicados hacia las maquinas internas.
+
+table ip servicios {
+    chain servicios_dnat {
+        type nat hook prerouting priority -100;
+        ip daddr 10.10.0.136 tcp dport 80 dnat to 10.10.7.101:80
+        ip daddr 10.10.0.136 tcp dport 443 dnat to 10.10.7.101:443
+        ip daddr 10.10.0.136 tcp dport 21 counter dnat to 10.10.7.101:21
+        ip daddr 10.10.0.136 tcp dport 2048-2303 counter dnat to 10.10.7.101
+        ip daddr 10.10.0.136 tcp dport 445 counter dnat to 10.10.7.102:445
+        ip daddr 10.10.0.136 udp dport 53 counter dnat to 10.10.7.102:53
+    }
+}

@@ -1,0 +1,8 @@
+# /etc/proftpd/proftpd.conf  (directivas modificadas/añadidas en el Lab 3)
+# T7.1  enjaular cada usuario en su home
+DefaultRoot ~
+# T7.3  permitir FTP a usuarios sin shell valido (web tiene /usr/sbin/nologin)
+RequireValidShell off
+# T9.4  modo pasivo para atravesar el NAT/firewall de la GW
+PassivePorts 2048 2303
+MasqueradeAddress 10.10.0.136

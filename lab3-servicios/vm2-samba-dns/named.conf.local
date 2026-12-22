@@ -1,0 +1,9 @@
+zone "notascam.tai" {
+        type master;
+        file "/etc/bind/db.notascam.tai";
+};
+
+zone "7.10.10.in-addr.arpa" {
+        type master;
+        file "/etc/bind/db.10.10.7";
+};

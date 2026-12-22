@@ -1,0 +1,3 @@
+#!/bin/sh
+ip addr del 172.16.1.102/22 dev $INTERFACE
+ip link set $INTERFACE down

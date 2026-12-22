@@ -1,0 +1,8 @@
+# VM1/VM2/VM3: /etc/openvpn/client.conf  (plantilla de ejemplo editada)
+# cp /usr/share/doc/openvpn/examples/sample-config-files/client.conf /etc/openvpn/
+remote 10.10.0.136 1194
+ca autoridad.crt
+cert cliente1.crt                # cliente2/cliente3 en VM2/VM3
+key cliente1.pem                 # cliente2/cliente3 en VM2/VM3
+# El servidor da IP 10.8.0.1; los clientes solo ven al servidor (client-to-client
+# va comentado en server.conf, comportamiento por defecto de OpenVPN).

@@ -1,0 +1,9 @@
+options {
+        directory "/var/cache/bind";
+
+        forwarders {
+                10.10.0.5;
+        };
+
+        dnssec-validation no;
+};
